@@ -1,0 +1,423 @@
+using System;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace CustomMath
+{
+    public class Trans
+    {
+        public Vec3 position
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 localPosition
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 eulerAngles
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 localEulerAngles
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 right
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 up
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 forward
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Quat rotation
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Quat localRotation
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 localScale
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Trans parent
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Mat4x4 worldToLocalMatrix
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Mat4x4 localToWorldMatrix
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+        }
+
+        public Trans root => throw new NotImplementedException();
+
+        public int childCount
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public Vec3 lossyScale
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public bool hasChanged
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public int hierarchyCapacity
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+            set
+            {
+                throw new NotImplementedException();
+            }
+        }
+        public int hierarchyCount => throw new NotImplementedException();
+        protected Trans()
+        {
+            throw new NotImplementedException();
+        }
+        private Trans GetParent()
+        {
+            throw new NotImplementedException();
+        }
+        public void SetParent(Trans p)
+        {
+            throw new NotImplementedException();
+        }
+        public void SetParent(Trans parent, bool worldPositionStays)
+        {
+            throw new NotImplementedException();
+        }
+        public void SetPositionAndRotation(Vec3 position, Quat rotation)
+        {
+            throw new NotImplementedException();
+        }
+        public void SetLocalPositionAndRotation(Vec3 localPosition, Quat localRotation)
+        {
+            throw new NotImplementedException();
+        }
+        public void GetPositionAndRotation(out Vec3 position, out Quat rotation)
+        {
+            throw new NotImplementedException();
+        }
+        public void GetLocalPositionAndRotation(out Vec3 position, out Quat rotation)
+        {
+            throw new NotImplementedException();
+        }
+        public void Translate(Vec3 translation, [DefaultValue("Space.Self")] Space relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Translate(Vec3 translation)
+        {
+            throw new NotImplementedException();
+        }
+        public void Translate(float x, float y, float z, [DefaultValue("Space.Self")] Space relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Translate(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void Translate(Vec3 translation, Trans relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Translate(float x, float y, float z, Trans relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Rotate(Vec3 eulers, [DefaultValue("Space.Self")] Space relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Rotate(Vec3 eulers)
+        {
+            throw new NotImplementedException();
+        }
+        public void Rotate(float xAngle, float yAngle, float zAngle, [DefaultValue("Space.Self")] Space relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Rotate(float xAngle, float yAngle, float zAngle)
+        {
+            throw new NotImplementedException();
+        }
+        public void Rotate(Vec3 axis, float angle, [DefaultValue("Space.Self")] Space relativeTo)
+        {
+            throw new NotImplementedException();
+        }
+        public void Rotate(Vec3 axis, float angle)
+        {
+            throw new NotImplementedException();
+        }
+        public void RotateAround(Vec3 point, Vec3 axis, float angle)
+        {
+            throw new NotImplementedException();
+        }
+        public void LookAt(Trans target, [DefaultValue("Vec3.up")] Vec3 worldUp)
+        {
+            throw new NotImplementedException();
+        }
+        public void LookAt(Trans target)
+        {
+            throw new NotImplementedException();
+        }
+        public void LookAt(Vec3 worldPosition, [DefaultValue("Vec3.up")] Vec3 worldUp)
+        {
+            throw new NotImplementedException();
+        }
+        public void LookAt(Vec3 worldPosition)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 TransformDirection(Vec3 direction)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 TransformDirection(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void TransformDirections(ReadOnlySpan<Vec3> directions, Span<Vec3> transformedDirections)
+        {
+            throw new NotImplementedException();
+        }
+        public void TransformDirections(Span<Vec3> directions)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 InverseTransformDirection(Vec3 direction)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 InverseTransformDirection(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void InverseTransformDirections(ReadOnlySpan<Vec3> directions, Span<Vec3> transformedDirections)
+        {
+            throw new NotImplementedException();
+        }
+        public void InverseTransformDirections(Span<Vec3> directions)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 TransformVector(Vec3 vector)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 TransformVector(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void TransformVectors(ReadOnlySpan<Vec3> vectors, Span<Vec3> transformedVectors)
+        {
+            throw new NotImplementedException();
+        }
+        public void TransformVectors(Span<Vec3> vectors)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 InverseTransformVector(Vec3 vector)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 InverseTransformVector(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void InverseTransformVectors(ReadOnlySpan<Vec3> vectors, Span<Vec3> transformedVectors)
+        {
+            throw new NotImplementedException();
+        }
+        public void InverseTransformVectors(Span<Vec3> vectors)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 TransformPoint(Vec3 position)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 TransformPoint(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void TransformPoints(ReadOnlySpan<Vec3> positions, Span<Vec3> transformedPositions)
+        {
+            throw new NotImplementedException();
+        }
+        public void TransformPoints(ReadOnlySpan<Vec3> positions)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 InverseTransformPoint(Vec3 position)
+        {
+            throw new NotImplementedException();
+        }
+        public Vec3 InverseTransformPoint(float x, float y, float z)
+        {
+            throw new NotImplementedException();
+        }
+        public void InverseTransformPoints(ReadOnlySpan<Vec3> positions, Span<Vec3> transformedPositions)
+        {
+            throw new NotImplementedException();
+        }
+        public void InverseTransformPoints(ReadOnlySpan<Vec3> positions)
+        {
+            throw new NotImplementedException();
+        }
+        private Trans GetRoot()
+        {
+            throw new NotImplementedException();
+        }
+        public void DetachChildren()
+        {
+            throw new NotImplementedException();
+        }
+        public void SetAsFirstSibling()
+        {
+            throw new NotImplementedException();
+        }
+        public void SetAsLastSibling()
+        {
+            throw new NotImplementedException();
+        }
+        public void SetSiblingIndex(int index)
+        {
+            throw new NotImplementedException();
+        }
+        public int GetSiblingIndex()
+        {
+            throw new NotImplementedException();
+        }
+        public Trans Find(string n)
+        {
+            throw new NotImplementedException();
+        }
+        public void IsChildOf([NotNull] Trans parent)
+        {
+            throw new NotImplementedException();
+        }
+        public Trans FindChild(string n)
+        {
+            throw new NotImplementedException();
+        }
+        public Trans GetChild(int index)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
