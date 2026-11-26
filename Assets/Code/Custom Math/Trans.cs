@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using Unity.VisualScripting;
@@ -9,6 +10,9 @@ namespace CustomMath
 {
     public class Trans
     {
+        private Trans _parent;
+        private List<Trans> _children = new List<Trans>();
+
         private Vec3 _localPosition;
         private Quat _localRotation;
         private Vec3 _localScale;
@@ -142,11 +146,11 @@ namespace CustomMath
         {
             get
             {
-                throw new NotImplementedException();
+                return GetParent();
             }
             set
             {
-                throw new NotImplementedException();
+                SetParent(value);
             }
         }
         public Mat4x4 worldToLocalMatrix
@@ -209,15 +213,47 @@ namespace CustomMath
         }
         private Trans GetParent()
         {
-            throw new NotImplementedException();
+            return parent;
         }
         public void SetParent(Trans p)
         {
-            throw new NotImplementedException();
+            SetParent(p, true);
         }
         public void SetParent(Trans parent, bool worldPositionStays)
         {
-            throw new NotImplementedException();
+            if (parent == _parent)
+                return;
+
+            if (_parent != null)
+                _parent._children.Remove(this);
+
+            if (worldPositionStays)
+            {
+                Vec3 pos = position;
+                Quat rot = rotation;
+                Vec3 scl = lossyScale;
+
+                _parent = parent;
+                if (_parent != null)
+                    _parent._children.Add(this);
+
+                position = pos;
+                rotation = rot;
+
+                if (_parent != null)
+                {
+                    Vec3 parentScl = _parent.lossyScale;
+                    localScale = new Vec3(parentScl.x != 0 ? scl.x / parentScl.x : 0, parentScl.y != 0 ? scl.y / parentScl.y : 0, parentScl.z != 0 ? scl.z / parentScl.z : 0);
+                }
+                else
+                    localScale = scl;
+            }
+            else
+            {
+                _parent = parent;
+                if (_parent != null)
+                    _parent._children.Add(this);
+            }
         }
         public void SetPositionAndRotation(Vec3 position, Quat rotation)
         {
