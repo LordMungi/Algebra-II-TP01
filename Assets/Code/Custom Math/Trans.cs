@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -8,114 +9,133 @@ namespace CustomMath
 {
     public class Trans
     {
+        private Vec3 _localPosition;
+        private Quat _localRotation;
+        private Vec3 _localScale;
+
         public Vec3 position
         {
             get
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    return localPosition;
+                return parent.TransformPoint(_localPosition);
             }
             set
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    _localPosition = value;
+                else
+                    _localPosition = parent.InverseTransformPoint(value);
             }
         }
         public Vec3 localPosition
         {
             get
             {
-                throw new NotImplementedException();
+                return _localPosition;
             }
             set
             {
-                throw new NotImplementedException();
+                _localPosition = value;
             }
         }
         public Vec3 eulerAngles
         {
             get
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    return _localRotation.ToEuler();
+                return rotation.ToEuler();
             }
             set
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    localRotation = Quat.Euler(value);
+                else
+                    rotation = Quat.Euler(value);
             }
         }
         public Vec3 localEulerAngles
         {
             get
             {
-                throw new NotImplementedException();
+                return _localRotation.ToEuler();
             }
             set
             {
-                throw new NotImplementedException();
+                _localRotation = Quat.Euler(value);
             }
         }
         public Vec3 right
         {
             get
             {
-                throw new NotImplementedException();
+                return rotation * Vec3.Right;
             }
             set
             {
-                throw new NotImplementedException();
+                rotation = Quat.FromToRotation(right, value) * rotation;
             }
         }
         public Vec3 up
         {
             get
             {
-                throw new NotImplementedException();
+                return rotation * Vec3.Up;
             }
             set
             {
-                throw new NotImplementedException();
+                rotation = Quat.FromToRotation(up, value) * rotation;
             }
         }
         public Vec3 forward
         {
             get
             {
-                throw new NotImplementedException();
+                return rotation * Vec3.Forward;
             }
             set
             {
-                throw new NotImplementedException();
+                rotation = Quat.FromToRotation(forward, value) * rotation;
             }
         }
         public Quat rotation
         {
             get
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    return _localRotation;
+                return parent.rotation * _localRotation;
             }
             set
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    _localRotation = value;
+                else
+                    _localRotation = Quat.Inverse(parent.rotation) * value;
             }
         }
         public Quat localRotation
         {
             get
             {
-                throw new NotImplementedException();
+                return _localRotation;
             }
             set
             {
-                throw new NotImplementedException();
+                _localRotation = value;
             }
         }
         public Vec3 localScale
         {
             get
             {
-                throw new NotImplementedException();
+                return _localScale;
             }
             set
             {
-                throw new NotImplementedException();
+                _localScale = value;
             }
         }
         public Trans parent
