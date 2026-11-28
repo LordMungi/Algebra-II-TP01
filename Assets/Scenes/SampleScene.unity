@@ -1521,6 +1521,7 @@ MonoBehaviour:
   moveSpeed: 1
   rotateSpeed: 50
   scaleSpeed: 1
+  sideSpeed: 120
 --- !u!114 &2920809178892450391
 MonoBehaviour:
   m_ObjectHideFlags: 0

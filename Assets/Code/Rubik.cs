@@ -1,4 +1,5 @@
 using CustomMath;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,10 +10,13 @@ public class Rubik : MonoBehaviour
     [SerializeField] private MyObject[] axis;
     [SerializeField] private MyObject[] axisCubes;
     [SerializeField] private MyObject[] cubes;
-    [Header("Cube parts")]
+    [Header("Properties")]
     [SerializeField] private float moveSpeed;
     [SerializeField] private float rotateSpeed;
     [SerializeField] private float scaleSpeed;
+    [SerializeField] private float sideSpeed;
+
+    private bool _isRotating = false;
 
     private void Start()
     {
@@ -77,6 +81,19 @@ public class Rubik : MonoBehaviour
         if (Keyboard.current.xKey.isPressed)
             root.trans.localScale -= Vec3.One * scaleSpeed * Time.deltaTime;
 
+        if (Keyboard.current.digit1Key.isPressed)
+            RotateAxis(0);
+        if (Keyboard.current.digit2Key.isPressed)
+            RotateAxis(1);
+        if (Keyboard.current.digit3Key.isPressed)
+            RotateAxis(2);
+        if (Keyboard.current.digit4Key.isPressed)
+            RotateAxis(3);
+        if (Keyboard.current.digit5Key.isPressed)
+            RotateAxis(4);
+        if (Keyboard.current.digit6Key.isPressed)
+            RotateAxis(5);
+
         root.ApplyTransformations();
         foreach (MyObject a in axis)
         {
@@ -90,5 +107,59 @@ public class Rubik : MonoBehaviour
         {
             a.ApplyTransformations();
         }
+    }
+    
+    private async void RotateAxis(int index)
+    {
+        CancellationToken ct = destroyCancellationToken;
+
+        if (_isRotating)
+            return;
+
+        _isRotating = true;
+
+        Vec3 rotVector = Vec3.Zero;
+        switch (index)
+        {
+            case 0:
+                rotVector = new Vec3(1, 0, 0);
+                break;
+            case 1:
+                rotVector = new Vec3(-1, 0, 0);
+                break;
+            case 2:
+                rotVector = new Vec3(0, 1, 0);
+                break;
+            case 3:
+                rotVector = new Vec3(0, -1, 0);
+                break;
+            case 4:
+                rotVector = new Vec3(0, 0, 1);
+                break;
+            case 5:
+                rotVector = new Vec3(0, 0, -1);
+                break;
+        }
+
+
+        Quat initialRotation = axis[index].trans.localRotation;
+        Quat endRotation = initialRotation * Quat.Euler(rotVector * 90f);
+        float relativeAngle = 0f;
+
+        while (relativeAngle < 90f)
+        {
+            float delta = sideSpeed * Time.deltaTime;
+            if (relativeAngle + delta >= 90f)
+            {
+                axis[index].trans.localRotation = endRotation;
+                break;
+            }
+
+            axis[index].trans.Rotate(rotVector * delta);
+            relativeAngle += delta;
+
+            await Awaitable.NextFrameAsync(ct);
+        }
+        _isRotating = false;
     }
 }
