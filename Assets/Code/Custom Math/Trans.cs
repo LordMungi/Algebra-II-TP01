@@ -351,19 +351,21 @@ namespace CustomMath
         }
         public void LookAt(Trans target, [DefaultValue("Vec3.up")] Vec3 worldUp)
         {
-            throw new NotImplementedException();
+            LookAt(target.position, worldUp);
         }
         public void LookAt(Trans target)
         {
-            throw new NotImplementedException();
+            LookAt(target.position, Vec3.Up);
         }
         public void LookAt(Vec3 worldPosition, [DefaultValue("Vec3.up")] Vec3 worldUp)
         {
-            throw new NotImplementedException();
+            Vec3 forward = worldPosition - position;
+            if (forward.sqrMagnitude > Vec3.epsilon)
+                rotation = Quat.LookRotation(forward, worldUp);
         }
         public void LookAt(Vec3 worldPosition)
         {
-            throw new NotImplementedException();
+            LookAt(worldPosition, Vec3.Up);
         }
         public Vec3 TransformDirection(Vec3 direction)
         {
