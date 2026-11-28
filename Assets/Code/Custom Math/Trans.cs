@@ -264,19 +264,23 @@ namespace CustomMath
         }
         public void SetPositionAndRotation(Vec3 position, Quat rotation)
         {
-            throw new NotImplementedException();
+            this.position = position;
+            this.rotation = rotation;
         }
         public void SetLocalPositionAndRotation(Vec3 localPosition, Quat localRotation)
         {
-            throw new NotImplementedException();
+            _localPosition = localPosition;
+            _localRotation = localRotation;
         }
         public void GetPositionAndRotation(out Vec3 position, out Quat rotation)
         {
-            throw new NotImplementedException();
+            position = this.position;
+            rotation = this.rotation;
         }
-        public void GetLocalPositionAndRotation(out Vec3 position, out Quat rotation)
+        public void GetLocalPositionAndRotation(out Vec3 localPosition, out Quat localRotation)
         {
-            throw new NotImplementedException();
+            localPosition = _localPosition;
+            localRotation = _localRotation;
         }
         public void Translate(Vec3 translation, [DefaultValue("Space.Self")] Space relativeTo)
         {
