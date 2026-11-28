@@ -15,6 +15,6 @@ public class MyObject : MonoBehaviour
     {
         transform.position = trans.position;
         transform.rotation = trans.rotation;
-        transform.localScale = trans.localScale;
+        transform.localScale = trans.lossyScale;
     }
 }

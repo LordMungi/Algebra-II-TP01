@@ -1520,7 +1520,7 @@ MonoBehaviour:
   - {fileID: 8233443107359544216}
   moveSpeed: 1
   rotateSpeed: 50
-  scaleSpeed: 0
+  scaleSpeed: 1
 --- !u!114 &2920809178892450391
 MonoBehaviour:
   m_ObjectHideFlags: 0
