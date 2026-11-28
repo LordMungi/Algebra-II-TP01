@@ -176,7 +176,7 @@ namespace CustomMath
         public int childCount
         {
             get
-            { 
+            {
                 return _children.Count;
             }
         }
@@ -208,7 +208,7 @@ namespace CustomMath
         {
             get
             {
-                if (_children.Count == 0) 
+                if (_children.Count == 0)
                     return 0;
                 int count = _children.Count;
                 foreach (Trans child in _children)
@@ -369,99 +369,105 @@ namespace CustomMath
         }
         public Vec3 TransformDirection(Vec3 direction)
         {
-            throw new NotImplementedException();
+            return rotation * direction;
         }
         public Vec3 TransformDirection(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            return TransformDirection(new Vec3(x, y, z));
         }
         public void TransformDirections(ReadOnlySpan<Vec3> directions, Span<Vec3> transformedDirections)
         {
-            throw new NotImplementedException();
+            for (int i = 0; i < directions.Length; i++)
+                transformedDirections[i] = TransformDirection(directions[i]);
         }
         public void TransformDirections(Span<Vec3> directions)
         {
-            throw new NotImplementedException();
+            TransformDirections(directions, directions);
         }
         public Vec3 InverseTransformDirection(Vec3 direction)
         {
-            throw new NotImplementedException();
+            return Quat.Inverse(rotation) * direction;
         }
         public Vec3 InverseTransformDirection(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            return InverseTransformDirection(new Vec3(x, y, z));
         }
         public void InverseTransformDirections(ReadOnlySpan<Vec3> directions, Span<Vec3> transformedDirections)
         {
-            throw new NotImplementedException();
+            for (int i = 0; i < directions.Length; i++)
+                transformedDirections[i] = InverseTransformDirection(directions[i]);
         }
         public void InverseTransformDirections(Span<Vec3> directions)
         {
-            throw new NotImplementedException();
+            InverseTransformDirections(directions, directions);
         }
         public Vec3 TransformVector(Vec3 vector)
         {
-            throw new NotImplementedException();
+            return localToWorldMatrix.MultiplyVector(vector);
         }
         public Vec3 TransformVector(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            return TransformVector(new Vec3(x, y, z));
         }
         public void TransformVectors(ReadOnlySpan<Vec3> vectors, Span<Vec3> transformedVectors)
         {
-            throw new NotImplementedException();
+            for (int i = 0; i < vectors.Length; i++)
+                transformedVectors[i] = TransformVector(vectors[i]);
         }
         public void TransformVectors(Span<Vec3> vectors)
         {
-            throw new NotImplementedException();
+            TransformVectors(vectors, vectors);
         }
         public Vec3 InverseTransformVector(Vec3 vector)
         {
-            throw new NotImplementedException();
+            return worldToLocalMatrix.MultiplyVector(vector);
         }
         public Vec3 InverseTransformVector(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            return InverseTransformVector(new Vec3(x, y, z));
         }
         public void InverseTransformVectors(ReadOnlySpan<Vec3> vectors, Span<Vec3> transformedVectors)
         {
-            throw new NotImplementedException();
+            for (int i = 0; i < vectors.Length; i++)
+                transformedVectors[i] = InverseTransformVector(vectors[i]);
         }
         public void InverseTransformVectors(Span<Vec3> vectors)
         {
-            throw new NotImplementedException();
+            InverseTransformVectors(vectors, vectors);
         }
         public Vec3 TransformPoint(Vec3 position)
         {
-            throw new NotImplementedException();
+            return localToWorldMatrix.MultiplyPoint3x4(position);
         }
         public Vec3 TransformPoint(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            return TransformPoint(new Vec3(x, y, z));
         }
         public void TransformPoints(ReadOnlySpan<Vec3> positions, Span<Vec3> transformedPositions)
         {
-            throw new NotImplementedException();
+            for (int i = 0; i < positions.Length; i++)
+                transformedPositions[i] = TransformPoint(positions[i]);
         }
-        public void TransformPoints(ReadOnlySpan<Vec3> positions)
+        public void TransformPoints(Span<Vec3> positions)
         {
-            throw new NotImplementedException();
+            TransformPoints(positions, positions);
         }
         public Vec3 InverseTransformPoint(Vec3 position)
         {
-            throw new NotImplementedException();
+            return worldToLocalMatrix.MultiplyPoint3x4(position);
         }
         public Vec3 InverseTransformPoint(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            return InverseTransformPoint(new Vec3(x, y, z));
         }
         public void InverseTransformPoints(ReadOnlySpan<Vec3> positions, Span<Vec3> transformedPositions)
         {
-            throw new NotImplementedException();
+            for (int i = 0; i < positions.Length; i++)
+                transformedPositions[i] = InverseTransformPoint(positions[i]);
         }
-        public void InverseTransformPoints(ReadOnlySpan<Vec3> positions)
+        public void InverseTransformPoints(Span<Vec3> positions)
         {
-            throw new NotImplementedException();
+            InverseTransformPoints(positions, positions);
         }
         private Trans GetRoot()
         {
