@@ -165,9 +165,9 @@ namespace CustomMath
             get
             {
                 Mat4x4 mat = Mat4x4.TRS(localPosition, localRotation, localScale);
-                if (parent != null)
-                    return parent.localToWorldMatrix * mat;
-                return mat;
+                if (parent == null)
+                    return mat;
+                return parent.localToWorldMatrix * mat;
             }
         }
 
@@ -176,43 +176,47 @@ namespace CustomMath
         public int childCount
         {
             get
-            {
-                throw new NotImplementedException();
+            { 
+                return _children.Count;
             }
         }
         public Vec3 lossyScale
         {
             get
             {
-                throw new NotImplementedException();
+                if (parent == null)
+                    return _localScale;
+                return localToWorldMatrix.lossyScale;
             }
         }
         public bool hasChanged
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
-            set
-            {
-                throw new NotImplementedException();
-            }
+            get; set;
         }
         public int hierarchyCapacity
         {
             get
             {
-                throw new NotImplementedException();
+                return _children.Capacity;
             }
             set
             {
-                throw new NotImplementedException();
+                _children.Capacity = value;
             }
         }
-        public int hierarchyCount => throw new NotImplementedException();
-        protected Trans()
+        public int hierarchyCount
         {
-            throw new NotImplementedException();
+            get
+            {
+                if (_children.Count == 0) 
+                    return 0;
+                int count = _children.Count;
+                foreach (Trans child in _children)
+                {
+                    count += child.hierarchyCount;
+                }
+                return count;
+            }
         }
         private Trans GetParent()
         {
