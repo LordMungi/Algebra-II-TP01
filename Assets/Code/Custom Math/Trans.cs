@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace CustomMath
 {
@@ -471,43 +469,65 @@ namespace CustomMath
         }
         private Trans GetRoot()
         {
-            throw new NotImplementedException();
+            Trans root = this;
+            while (root.parent != null)
+                root = root.parent;
+            return root;
         }
         public void DetachChildren()
         {
-            throw new NotImplementedException();
+            for (int i = _children.Count - 1; i >= 0; i--)
+            {
+                _children[i].SetParent(null);
+            }
         }
         public void SetAsFirstSibling()
         {
-            throw new NotImplementedException();
+            if (parent == null)
+                return;
+
+            parent._children.Remove(this);
+            parent._children.Insert(0, this);
         }
         public void SetAsLastSibling()
         {
-            throw new NotImplementedException();
+            if (parent == null)
+                return;
+
+            parent._children.Remove(this);
+            parent._children.Add(this);
         }
         public void SetSiblingIndex(int index)
         {
-            throw new NotImplementedException();
+            if (parent == null)
+                return;
+
+            parent._children.Remove(this);
+            parent._children.Insert(index, this);
         }
         public int GetSiblingIndex()
         {
-            throw new NotImplementedException();
+            if (parent == null)
+                return 0;
+
+            return parent._children.IndexOf(this);
         }
-        public Trans Find(string n)
+        public bool IsChildOf([NotNull] Trans parent)
         {
-            throw new NotImplementedException();
-        }
-        public void IsChildOf([NotNull] Trans parent)
-        {
-            throw new NotImplementedException();
-        }
-        public Trans FindChild(string n)
-        {
-            throw new NotImplementedException();
+            if (this == parent)
+                return true;
+            if (_parent == null)
+                return false;
+            if (_parent == parent)
+                return true;
+
+            return _parent.IsChildOf(parent);
         }
         public Trans GetChild(int index)
         {
-            throw new NotImplementedException();
+            if (index >= _children.Count)
+                return null;
+            return _children[index];
         }
     }
 }
