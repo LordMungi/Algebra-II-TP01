@@ -1518,6 +1518,9 @@ MonoBehaviour:
   - {fileID: 8925649851899750578}
   - {fileID: 7879196091066629925}
   - {fileID: 8233443107359544216}
+  moveSpeed: 1
+  rotateSpeed: 50
+  scaleSpeed: 0
 --- !u!114 &2920809178892450391
 MonoBehaviour:
   m_ObjectHideFlags: 0
