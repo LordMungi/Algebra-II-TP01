@@ -11,9 +11,9 @@ namespace CustomMath
         private Trans _parent;
         private List<Trans> _children = new List<Trans>();
 
-        private Vec3 _localPosition;
-        private Quat _localRotation;
-        private Vec3 _localScale;
+        private Vec3 _localPosition = Vec3.Zero;
+        private Quat _localRotation = Quat.identity;
+        private Vec3 _localScale = Vec3.One;
 
         public Vec3 position
         {
@@ -206,9 +206,7 @@ namespace CustomMath
         {
             get
             {
-                if (_children.Count == 0)
-                    return 0;
-                int count = _children.Count;
+                int count = 1;
                 foreach (Trans child in _children)
                 {
                     count += child.hierarchyCount;
@@ -218,7 +216,7 @@ namespace CustomMath
         }
         private Trans GetParent()
         {
-            return parent;
+            return _parent;
         }
         public void SetParent(Trans p)
         {
@@ -227,6 +225,9 @@ namespace CustomMath
         public void SetParent(Trans parent, bool worldPositionStays)
         {
             if (parent == _parent)
+                return;
+
+            if (parent != null && parent.IsChildOf(this))
                 return;
 
             if (_parent != null)
@@ -302,7 +303,10 @@ namespace CustomMath
         }
         public void Translate(Vec3 translation, Trans relativeTo)
         {
-            position += relativeTo.TransformDirection(translation);
+            if (relativeTo == null)
+                position += translation;
+            else
+                position += relativeTo.TransformDirection(translation);
         }
         public void Translate(float x, float y, float z, Trans relativeTo)
         {
@@ -311,10 +315,10 @@ namespace CustomMath
         public void Rotate(Vec3 eulers, [DefaultValue("Space.Self")] Space relativeTo)
         {
             Quat quat = Quat.Euler(eulers);
-            if (relativeTo == Space.World)
+            if (relativeTo == Space.Self)
                 _localRotation *= quat;
-            else if (relativeTo == Space.Self)
-                _localRotation = quat * rotation;
+            else if (relativeTo == Space.World)
+                rotation = quat * rotation;
         }
         public void Rotate(Vec3 eulers)
         {
@@ -346,6 +350,7 @@ namespace CustomMath
             Vec3 delta = position - point;
             delta = quat * delta;
             rotation = quat * rotation;
+            position = point + delta;
         }
         public void LookAt(Trans target, [DefaultValue("Vec3.up")] Vec3 worldUp)
         {
@@ -525,8 +530,8 @@ namespace CustomMath
         }
         public Trans GetChild(int index)
         {
-            if (index >= _children.Count)
-                return null;
+            if (index < 0 || index >= _children.Count)
+                throw new ArgumentOutOfRangeException();
             return _children[index];
         }
     }
