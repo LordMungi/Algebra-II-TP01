@@ -312,31 +312,42 @@ namespace CustomMath
         }
         public void Rotate(Vec3 eulers, [DefaultValue("Space.Self")] Space relativeTo)
         {
-            throw new NotImplementedException();
+            Quat quat = Quat.Euler(eulers);
+            if (relativeTo == Space.World)
+                _localRotation *= quat;
+            else if (relativeTo == Space.Self)
+                _localRotation = quat * rotation;
         }
         public void Rotate(Vec3 eulers)
         {
-            throw new NotImplementedException();
+            Rotate(eulers, Space.Self);
         }
         public void Rotate(float xAngle, float yAngle, float zAngle, [DefaultValue("Space.Self")] Space relativeTo)
         {
-            throw new NotImplementedException();
+            Rotate(new Vec3(xAngle, yAngle, zAngle), relativeTo);
         }
         public void Rotate(float xAngle, float yAngle, float zAngle)
         {
-            throw new NotImplementedException();
+            Rotate(new Vec3(xAngle, yAngle, zAngle), Space.Self);
         }
         public void Rotate(Vec3 axis, float angle, [DefaultValue("Space.Self")] Space relativeTo)
         {
-            throw new NotImplementedException();
+            Quat quat = Quat.AngleAxis(angle, axis);
+            if (relativeTo == Space.Self)
+                localRotation *= quat;
+            else if (relativeTo == Space.World)
+                rotation = quat * rotation;
         }
         public void Rotate(Vec3 axis, float angle)
         {
-            throw new NotImplementedException();
+            Rotate(axis, angle, Space.Self);
         }
         public void RotateAround(Vec3 point, Vec3 axis, float angle)
         {
-            throw new NotImplementedException();
+            Quat quat = Quat.AngleAxis(angle, axis);
+            Vec3 delta = position - point;
+            delta = quat * delta;
+            rotation = quat * rotation;
         }
         public void LookAt(Trans target, [DefaultValue("Vec3.up")] Vec3 worldUp)
         {
