@@ -157,18 +157,21 @@ namespace CustomMath
         {
             get
             {
-                throw new NotImplementedException();
+                return localToWorldMatrix.inverse;
             }
         }
         public Mat4x4 localToWorldMatrix
         {
             get
             {
-                throw new NotImplementedException();
+                Mat4x4 mat = Mat4x4.TRS(localPosition, localRotation, localScale);
+                if (parent != null)
+                    return parent.localToWorldMatrix * mat;
+                return mat;
             }
         }
 
-        public Trans root => throw new NotImplementedException();
+        public Trans root => GetRoot();
 
         public int childCount
         {
