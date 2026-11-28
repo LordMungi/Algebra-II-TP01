@@ -284,27 +284,31 @@ namespace CustomMath
         }
         public void Translate(Vec3 translation, [DefaultValue("Space.Self")] Space relativeTo)
         {
-            throw new NotImplementedException();
+            if (relativeTo == Space.World)
+                position += translation;
+            else if (relativeTo == Space.Self)
+                position += TransformDirection(translation);
+
         }
         public void Translate(Vec3 translation)
         {
-            throw new NotImplementedException();
+            Translate(translation, Space.Self);
         }
         public void Translate(float x, float y, float z, [DefaultValue("Space.Self")] Space relativeTo)
         {
-            throw new NotImplementedException();
+            Translate(new Vec3(x, y, z), relativeTo);
         }
         public void Translate(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            Translate(new Vec3(x, y, z), Space.Self);
         }
         public void Translate(Vec3 translation, Trans relativeTo)
         {
-            throw new NotImplementedException();
+            position += relativeTo.TransformDirection(translation);
         }
         public void Translate(float x, float y, float z, Trans relativeTo)
         {
-            throw new NotImplementedException();
+            Translate(new Vec3(x, y, z), relativeTo);
         }
         public void Rotate(Vec3 eulers, [DefaultValue("Space.Self")] Space relativeTo)
         {
