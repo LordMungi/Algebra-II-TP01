@@ -27,8 +27,10 @@ public class Rubik : MonoBehaviour
         for (int i = 0; i < axisCubes.Length; i++)
         {
             axisCubes[i].trans.parent = axis[i].trans;
-            axisCubes[i].trans.localPosition = Vec3.Zero;
-            axisCubes[i].ApplyTransformations();
+        }
+        foreach (MyObject cube in cubes)
+        {
+            cube.trans.parent = root.trans;
         }
     }
 
@@ -141,6 +143,7 @@ public class Rubik : MonoBehaviour
                 break;
         }
 
+        ParentFaces(axis[index]);
 
         Quat initialRotation = axis[index].trans.localRotation;
         Quat endRotation = initialRotation * Quat.Euler(rotVector * 90f);
@@ -160,6 +163,29 @@ public class Rubik : MonoBehaviour
 
             await Awaitable.NextFrameAsync(ct);
         }
+        UnparentFaces();
         _isRotating = false;
+    }
+
+    private void ParentFaces(MyObject axis)
+    {
+        Vec3 axisDir = axis.trans.localPosition.normalized;
+        float layerDist = axis.trans.localPosition.magnitude;
+
+        foreach (MyObject cube in cubes)
+        {
+            if (Vec3.Dot(axisDir, cube.trans.localPosition) > layerDist * 0.5f)
+            {
+                cube.trans.SetParent(axis.trans);
+            }
+        }
+    }
+
+    private void UnparentFaces()
+    {
+        foreach (MyObject cube in cubes)
+        {
+            cube.trans.SetParent(root.trans);
+        }
     }
 }
