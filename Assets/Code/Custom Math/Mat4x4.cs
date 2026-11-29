@@ -91,11 +91,11 @@ namespace CustomMath
                 }
 
                 return new Mat4x4(
-                    new Vector4(mat[0, 4], mat[0, 5], mat[0, 6], mat[0, 7]),
-                    new Vector4(mat[1, 4], mat[1, 5], mat[1, 6], mat[1, 7]),
-                    new Vector4(mat[2, 4], mat[2, 5], mat[2, 6], mat[2, 7]),
-                    new Vector4(mat[3, 4], mat[3, 5], mat[3, 6], mat[3, 7])
-                    );
+                    new Vector4(mat[0, 4], mat[1, 4], mat[2, 4], mat[3, 4]),
+                    new Vector4(mat[0, 5], mat[1, 5], mat[2, 5], mat[3, 5]),
+                    new Vector4(mat[0, 6], mat[1, 6], mat[2, 6], mat[3, 6]),
+                    new Vector4(mat[0, 7], mat[1, 7], mat[2, 7], mat[3, 7]) 
+                );
             } 
         }
         public float determinant
