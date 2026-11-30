@@ -22,15 +22,15 @@ public class Rubik : MonoBehaviour
     {
         foreach (MyObject a in axis)
         {
-            a.trans.parent = root.trans;
+            a.myTransform.parent = root.myTransform;
         }
         for (int i = 0; i < axisCubes.Length; i++)
         {
-            axisCubes[i].trans.parent = axis[i].trans;
+            axisCubes[i].myTransform.parent = axis[i].myTransform;
         }
         foreach (MyObject cube in cubes)
         {
-            cube.trans.parent = root.trans;
+            cube.myTransform.parent = root.myTransform;
         }
     }
 
@@ -39,49 +39,49 @@ public class Rubik : MonoBehaviour
         if (Keyboard.current.wKey.isPressed)
         {
             if (Keyboard.current.shiftKey.isPressed)
-                root.trans.Rotate(new Vec3(0, 0, 1) * rotateSpeed * Time.deltaTime);
+                root.myTransform.Rotate(new Vec3(0, 0, 1) * rotateSpeed * Time.deltaTime);
             else
-                root.trans.Translate(new Vec3(-1, 0, 0) * moveSpeed * Time.deltaTime, Space.World);
+                root.myTransform.Translate(new Vec3(-1, 0, 0) * moveSpeed * Time.deltaTime, Space.World);
         }
         if (Keyboard.current.aKey.isPressed)
         {
             if (Keyboard.current.shiftKey.isPressed)
-                root.trans.Rotate(new Vec3(-1, 0, 0) * rotateSpeed * Time.deltaTime);
+                root.myTransform.Rotate(new Vec3(-1, 0, 0) * rotateSpeed * Time.deltaTime);
             else
-                root.trans.Translate(new Vec3(0, 0, -1) * moveSpeed * Time.deltaTime, Space.World);
+                root.myTransform.Translate(new Vec3(0, 0, -1) * moveSpeed * Time.deltaTime, Space.World);
         }
         if (Keyboard.current.sKey.isPressed)
         {
             if (Keyboard.current.shiftKey.isPressed)
-                root.trans.Rotate(new Vec3(0, 0, -1) * rotateSpeed * Time.deltaTime);
+                root.myTransform.Rotate(new Vec3(0, 0, -1) * rotateSpeed * Time.deltaTime);
             else
-                root.trans.Translate(new Vec3(1, 0, 0) * moveSpeed * Time.deltaTime, Space.World);
+                root.myTransform.Translate(new Vec3(1, 0, 0) * moveSpeed * Time.deltaTime, Space.World);
         }
         if (Keyboard.current.dKey.isPressed)
         {
             if (Keyboard.current.shiftKey.isPressed)
-                root.trans.Rotate(new Vec3(1, 0, 0) * rotateSpeed * Time.deltaTime);
+                root.myTransform.Rotate(new Vec3(1, 0, 0) * rotateSpeed * Time.deltaTime);
             else
-                root.trans.Translate(new Vec3(0, 0, 1) * moveSpeed * Time.deltaTime, Space.World);
+                root.myTransform.Translate(new Vec3(0, 0, 1) * moveSpeed * Time.deltaTime, Space.World);
         }
         if (Keyboard.current.eKey.isPressed)
         {
             if (Keyboard.current.shiftKey.isPressed)
-                root.trans.Rotate(new Vec3(0, 1, 0) * rotateSpeed * Time.deltaTime);
+                root.myTransform.Rotate(new Vec3(0, 1, 0) * rotateSpeed * Time.deltaTime);
             else
-                root.trans.Translate(new Vec3(0, 1, 0) * moveSpeed * Time.deltaTime, Space.World);
+                root.myTransform.Translate(new Vec3(0, 1, 0) * moveSpeed * Time.deltaTime, Space.World);
         }
         if (Keyboard.current.qKey.isPressed)
         {
             if (Keyboard.current.shiftKey.isPressed)
-                root.trans.Rotate(new Vec3(0, -1, 0) * rotateSpeed * Time.deltaTime);
+                root.myTransform.Rotate(new Vec3(0, -1, 0) * rotateSpeed * Time.deltaTime);
             else
-                root.trans.Translate(new Vec3(0, -1, 0) * moveSpeed * Time.deltaTime, Space.World);
+                root.myTransform.Translate(new Vec3(0, -1, 0) * moveSpeed * Time.deltaTime, Space.World);
         }
         if (Keyboard.current.zKey.isPressed)
-            root.trans.localScale += Vec3.One * scaleSpeed * Time.deltaTime;
+            root.myTransform.localScale += Vec3.One * scaleSpeed * Time.deltaTime;
         if (Keyboard.current.xKey.isPressed)
-            root.trans.localScale -= Vec3.One * scaleSpeed * Time.deltaTime;
+            root.myTransform.localScale -= Vec3.One * scaleSpeed * Time.deltaTime;
 
         if (Keyboard.current.digit1Key.isPressed)
             RotateAxis(0);
@@ -145,7 +145,7 @@ public class Rubik : MonoBehaviour
 
         ParentFaces(axis[index]);
 
-        Quat initialRotation = axis[index].trans.localRotation;
+        Quat initialRotation = axis[index].myTransform.localRotation;
         Quat endRotation = initialRotation * Quat.Euler(rotVector * 90f);
         float relativeAngle = 0f;
 
@@ -154,11 +154,11 @@ public class Rubik : MonoBehaviour
             float delta = sideSpeed * Time.deltaTime;
             if (relativeAngle + delta >= 90f)
             {
-                axis[index].trans.localRotation = endRotation;
+                axis[index].myTransform.localRotation = endRotation;
                 break;
             }
 
-            axis[index].trans.Rotate(rotVector * delta);
+            axis[index].myTransform.Rotate(rotVector * delta);
             relativeAngle += delta;
 
             await Awaitable.NextFrameAsync(ct);
@@ -169,14 +169,14 @@ public class Rubik : MonoBehaviour
 
     private void ParentFaces(MyObject axis)
     {
-        Vec3 axisDir = axis.trans.localPosition.normalized;
-        float layerDist = axis.trans.localPosition.magnitude;
+        Vec3 axisDir = axis.myTransform.localPosition.normalized;
+        float layerDist = axis.myTransform.localPosition.magnitude;
 
         foreach (MyObject cube in cubes)
         {
-            if (Vec3.Dot(axisDir, cube.trans.localPosition) > layerDist * 0.5f)
+            if (Vec3.Dot(axisDir, cube.myTransform.localPosition) > layerDist * 0.5f)
             {
-                cube.trans.SetParent(axis.trans);
+                cube.myTransform.SetParent(axis.myTransform);
             }
         }
     }
@@ -185,7 +185,7 @@ public class Rubik : MonoBehaviour
     {
         foreach (MyObject cube in cubes)
         {
-            cube.trans.SetParent(root.trans);
+            cube.myTransform.SetParent(root.myTransform);
         }
     }
 }

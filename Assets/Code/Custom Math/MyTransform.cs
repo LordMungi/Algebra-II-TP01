@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace CustomMath
 {
-    public class Trans
+    public class MyTransform
     {
-        private Trans _parent;
-        private List<Trans> _children = new List<Trans>();
+        private MyTransform _parent;
+        private List<MyTransform> _children = new List<MyTransform>();
 
         private Vec3 _localPosition = Vec3.Zero;
         private Quat _localRotation = Quat.identity;
@@ -140,7 +140,7 @@ namespace CustomMath
                 _localScale = value;
             }
         }
-        public Trans parent
+        public MyTransform parent
         {
             get
             {
@@ -169,7 +169,7 @@ namespace CustomMath
             }
         }
 
-        public Trans root => GetRoot();
+        public MyTransform root => GetRoot();
 
         public int childCount
         {
@@ -207,22 +207,22 @@ namespace CustomMath
             get
             {
                 int count = 1;
-                foreach (Trans child in _children)
+                foreach (MyTransform child in _children)
                 {
                     count += child.hierarchyCount;
                 }
                 return count;
             }
         }
-        private Trans GetParent()
+        private MyTransform GetParent()
         {
             return _parent;
         }
-        public void SetParent(Trans p)
+        public void SetParent(MyTransform p)
         {
             SetParent(p, true);
         }
-        public void SetParent(Trans parent, bool worldPositionStays)
+        public void SetParent(MyTransform parent, bool worldPositionStays)
         {
             if (parent == _parent)
                 return;
@@ -301,14 +301,14 @@ namespace CustomMath
         {
             Translate(new Vec3(x, y, z), Space.Self);
         }
-        public void Translate(Vec3 translation, Trans relativeTo)
+        public void Translate(Vec3 translation, MyTransform relativeTo)
         {
             if (relativeTo == null)
                 position += translation;
             else
                 position += relativeTo.TransformDirection(translation);
         }
-        public void Translate(float x, float y, float z, Trans relativeTo)
+        public void Translate(float x, float y, float z, MyTransform relativeTo)
         {
             Translate(new Vec3(x, y, z), relativeTo);
         }
@@ -352,11 +352,11 @@ namespace CustomMath
             rotation = quat * rotation;
             position = point + delta;
         }
-        public void LookAt(Trans target, [DefaultValue("Vec3.up")] Vec3 worldUp)
+        public void LookAt(MyTransform target, [DefaultValue("Vec3.up")] Vec3 worldUp)
         {
             LookAt(target.position, worldUp);
         }
-        public void LookAt(Trans target)
+        public void LookAt(MyTransform target)
         {
             LookAt(target.position, Vec3.Up);
         }
@@ -472,9 +472,9 @@ namespace CustomMath
         {
             InverseTransformPoints(positions, positions);
         }
-        private Trans GetRoot()
+        private MyTransform GetRoot()
         {
-            Trans root = this;
+            MyTransform root = this;
             while (root.parent != null)
                 root = root.parent;
             return root;
@@ -517,7 +517,7 @@ namespace CustomMath
 
             return parent._children.IndexOf(this);
         }
-        public bool IsChildOf([NotNull] Trans parent)
+        public bool IsChildOf([NotNull] MyTransform parent)
         {
             if (this == parent)
                 return true;
@@ -528,7 +528,7 @@ namespace CustomMath
 
             return _parent.IsChildOf(parent);
         }
-        public Trans GetChild(int index)
+        public MyTransform GetChild(int index)
         {
             if (index < 0 || index >= _children.Count)
                 throw new ArgumentOutOfRangeException();

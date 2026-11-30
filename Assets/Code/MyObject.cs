@@ -2,19 +2,19 @@ using UnityEngine;
 
 public class MyObject : MonoBehaviour
 {
-    public CustomMath.Trans trans = new CustomMath.Trans();
+    public CustomMath.MyTransform myTransform = new CustomMath.MyTransform();
 
     private void Awake()
     {
-        trans.position = transform.position;
-        trans.rotation = transform.rotation;
-        trans.localScale = transform.localScale;
+        myTransform.position = transform.position;
+        myTransform.rotation = transform.rotation;
+        myTransform.localScale = transform.localScale;
     }
 
     public void ApplyTransformations()
     {
-        transform.position = trans.position;
-        transform.rotation = trans.rotation;
-        transform.localScale = trans.lossyScale;
+        transform.position = myTransform.position;
+        transform.rotation = myTransform.rotation;
+        transform.localScale = myTransform.lossyScale;
     }
 }
